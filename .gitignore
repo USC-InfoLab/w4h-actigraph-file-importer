@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+*.egg-info/
+# Real ActiGraph files carry participant details. Only the synthetic fixtures are tracked.
+*.agd
+*.gt3x
+*.datx
+!tests/fixtures/*.agd

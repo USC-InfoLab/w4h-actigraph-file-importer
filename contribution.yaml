@@ -1,0 +1,35 @@
+# Test contract + live-run sample. The fixtures are synthetic
+# (tests/make_agd_fixtures.py). Never commit a real .agd file.
+
+slug: w4h-actigraph-file-importer
+kind: ingest
+publisher: usc-infolab
+
+tests:
+  automated:
+    command: pytest tests/ -q -m "not integration"
+    sample:
+      kind: fixtures
+      path: tests/fixtures
+  live:
+    command: ./run.sh import
+    sample:
+      kind: fixtures
+      path: tests/fixtures
+
+inputs:
+  - key: dataset_id
+    type: dataset
+    create: empty
+  - key: dataset_title
+    type: text
+    default: ActiGraph importer test
+    override: true
+  - key: files
+    type: files
+    required: false
+    summary: ActiGraph .agd files (activity counts per epoch) from ActiLife.
+    note: Every participant loads into {dataset}, with the participant ID taken from the file name. Raw .gt3x files are not loaded.
+    accept: [agd]
+    detect:
+      - '*.agd'
